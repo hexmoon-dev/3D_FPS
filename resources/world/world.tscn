@@ -1,0 +1,234 @@
+[gd_scene format=3 uid="uid://cxe2s6d3xayik"]
+
+[ext_resource type="PackedScene" uid="uid://uu5t3nienf32" path="res://resources/player/player.tscn" id="1_0stue"]
+[ext_resource type="PackedScene" uid="uid://drxn7s04j8mrw" path="res://resources/target/target.tscn" id="2_e2wpx"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1nm8r"]
+size = Vector2(60, 60)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_1nm8r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1nm8r"]
+size = Vector3(1, 6, 60)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1nm8r"]
+size = Vector3(1, 6, 60)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xu70c"]
+size = Vector3(59, 6, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xu70c"]
+size = Vector3(59, 6, 1)
+
+[sub_resource type="Gradient" id="Gradient_0stue"]
+offsets = PackedFloat32Array(0.44615385, 0.8076923, 0.8923077, 0.9461538)
+colors = PackedColorArray(0.019607844, 0.050980393, 0.05490196, 1, 0.47523117, 0.28028953, 0.57806206, 1, 0.5276307, 0, 0.12551105, 1, 0.9532078, 0.51360804, 0.12119561, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jv1vn"]
+noise_type = 4
+frequency = 0.001
+fractal_type = 3
+cellular_distance_function = 3
+cellular_return_type = 3
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_frequency = 0.1
+domain_warp_fractal_type = 2
+domain_warp_fractal_gain = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4x8h8"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_jv1vn")
+color_ramp = SubResource("Gradient_0stue")
+seamless = true
+invert = true
+in_3d_space = true
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_easxq"]
+panorama = SubResource("NoiseTexture2D_4x8h8")
+
+[sub_resource type="Sky" id="Sky_xu70c"]
+sky_material = SubResource("PanoramaSkyMaterial_easxq")
+
+[sub_resource type="Environment" id="Environment_1nm8r"]
+background_mode = 2
+sky = SubResource("Sky_xu70c")
+
+[sub_resource type="Animation" id="Animation_0stue"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:sky:sky_material:panorama:noise:fractal_gain")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.5, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:sky_rotation:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:environment:sky_rotation:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:environment:sky_rotation:z")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_e2wpx"]
+resource_name = "skyloop"
+length = 600.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:sky_rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 1),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 600)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:sky_rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 1),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 6.2831855, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 600)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:environment:sky_rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 1),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 600)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x6o33"]
+_data = {
+&"RESET": SubResource("Animation_0stue"),
+&"skyloop": SubResource("Animation_e2wpx")
+}
+
+[node name="World" type="Node3D" unique_id=81039829]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=709412920]
+transform = Transform3D(-0.059268337, -0.7288535, 0.6820995, 0, 0.68330073, 0.73013705, -0.9982421, 0.043274008, -0.040498096, 0, 153.12595, 0)
+
+[node name="Player" parent="." unique_id=246276764 instance=ExtResource("1_0stue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -28)
+
+[node name="WorldBoundary" type="StaticBody3D" parent="." unique_id=245027259]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldBoundary" unique_id=1440844813]
+mesh = SubResource("PlaneMesh_1nm8r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBoundary" unique_id=1398865526]
+shape = SubResource("WorldBoundaryShape3D_1nm8r")
+
+[node name="Walls" type="Node3D" parent="." unique_id=926181572]
+
+[node name="Wall" type="StaticBody3D" parent="Walls" unique_id=128702143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall" unique_id=742637376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_1nm8r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall" unique_id=193280217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+mesh = SubResource("BoxMesh_1nm8r")
+
+[node name="Wall2" type="StaticBody3D" parent="Walls" unique_id=282224296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall2" unique_id=1237438806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_1nm8r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall2" unique_id=177183299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+mesh = SubResource("BoxMesh_1nm8r")
+
+[node name="ShorterWall" type="StaticBody3D" parent="Walls" unique_id=826071878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/ShorterWall" unique_id=1512432461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_xu70c")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/ShorterWall" unique_id=2073405865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+mesh = SubResource("BoxMesh_xu70c")
+
+[node name="ShorterWall2" type="StaticBody3D" parent="Walls" unique_id=1183126999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/ShorterWall2" unique_id=284390213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_xu70c")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/ShorterWall2" unique_id=608103352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+mesh = SubResource("BoxMesh_xu70c")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=61539691]
+environment = SubResource("Environment_1nm8r")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WorldEnvironment" unique_id=481164114]
+libraries/ = SubResource("AnimationLibrary_x6o33")
+autoplay = &"skyloop"
+
+[node name="TargetList" type="Node3D" parent="." unique_id=631729965]
+transform = Transform3D(-0.34174308, 0, 0.9397934, 0, 0.99999994, 0, -0.9397934, 0, -0.34174308, 0, 2.208723, 0)
+
+[node name="Target" parent="TargetList" unique_id=1228504380 instance=ExtResource("2_e2wpx")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 0)
+
+[node name="Target2" parent="TargetList" unique_id=666998378 instance=ExtResource("2_e2wpx")]
+transform = Transform3D(1.0000005, 0, 0, 0, 1, 0, 0, 0, 1.0000004, 1.4794358, -0.5592407, 2.974783)
+
+[node name="Target3" parent="TargetList" unique_id=119384946 instance=ExtResource("2_e2wpx")]
+transform = Transform3D(1.0000005, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000004, 3.8116608, -0.00935483, 0.04976502)
+
+[node name="Target4" parent="TargetList" unique_id=1672761619 instance=ExtResource("2_e2wpx")]
+transform = Transform3D(1.0000006, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000004, 2.272677, 1.2492778, -2.9175055)
+
+[node name="Target5" parent="TargetList" unique_id=314352088 instance=ExtResource("2_e2wpx")]
+transform = Transform3D(1.000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000004, 2.391528, 1.469218, 1.4883037)
