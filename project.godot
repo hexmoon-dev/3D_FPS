@@ -10,7 +10,9 @@ config_version=5
 
 [application]
 
-config/name="3D_FPS"
+config/name="Hollow Point Downpour"
+config/description="Prototype FPS Game made in Godot Engine."
+config/version="Pre-Alpha"
 config/tags=PackedStringArray("placeholders", "tech_demo")
 run/main_scene="uid://cxe2s6d3xayik"
 config/features=PackedStringArray("4.7", "GL Compatibility")

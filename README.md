@@ -13,4 +13,12 @@ The purpose of this project is to make a conventionally attractive game and to d
 
 This repository serves to provide other developers with options to learn from and to modify the game to their preferences or to aid in development of this game.
 ## License
-The assets contained within this repo are freely accessible and can be used in personal projects
+The source code of this project is licensed under MIT license. See `LICENSE.md`.
+
+Placeholder art materials used within this project are licensed under CC0.
+
+Placeholder art materials are located in `resources/fallback/` directory.
+
+Non-placeholder art materials and trademarks belong to their respective owners.
+
+See `resources/licenses/` to know which works used within this project came with their own license.

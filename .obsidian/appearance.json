@@ -1,4 +1,7 @@
 {
   "showRibbon": false,
-  "accentColor": ""
+  "accentColor": "",
+  "enabledCssSnippets": [
+    "noctalia"
+  ]
 }
